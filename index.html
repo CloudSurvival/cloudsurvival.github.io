@@ -1,8 +1,93 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CloudSurvival — Build. Scale. Defend. Survive.</title><link rel="stylesheet" href="style.css"></head>
-<body><header><a class="logo" href="./">◇ CloudSurvival</a><nav><a href="#play">How to play</a><a href="#roadmap">Roadmap</a><a href="https://github.com/CloudSurvival/cloudsurvival#readme">Docs</a><a href="https://github.com/CloudSurvival/cloudsurvival">GitHub</a></nav></header>
-<main><section class="hero"><div><p class="eyebrow">Open-source cloud architecture game</p><h1>Build. Scale.<br>Defend. Survive.</h1><p>Design a cloud architecture, send simulated traffic through it, and see how it holds up when a production incident hits.</p><a class="button" href="/cloudsurvival/">Play Now</a></div><div class="preview"><h2>Production topology</h2><div class="node">Public load balancer</div><div class="connector">↓</div><div class="zones"><div class="node">Compute · Zone A</div><div class="node fail">Compute · Zone B</div></div><div class="connector">↓</div><div class="node">Private database</div><button id="outage" type="button">Simulate zone B outage</button><p role="status" id="result">Both compute zones are healthy.</p></div></section>
-<section id="play"><h2>How to play</h2><div class="cards"><article><h3>Build an architecture</h3><p>Pick AWS, Google Cloud or Microsoft Azure. Connect a load balancer to compute and a data store.</p></article><article><h3>Run the simulation</h3><p>Watch requests, failures, latency and virtual costs. Learn where scaling and caching help.</p></article><article><h3>Survive an incident</h3><p>Handle a sale traffic surge or test a zone outage. Review your score and rethink the weak links.</p></article></div></section>
-<section><h2>Game modes</h2><p>Survival offers three guided missions. Sandbox supports free experimentation, including experimental multi-cloud routing.</p></section>
-<section id="roadmap"><h2>Roadmap</h2><p>Expand the resource catalog and incident library, then add community challenges and verified rankings.</p><h3>Contribute</h3><p>Help test simulation behavior, improve accessibility, or propose a mission. <a href="https://github.com/CloudSurvival/cloudsurvival/blob/main/CONTRIBUTING.md">Read the contribution guide</a>.</p></section></main>
-<footer>CloudSurvival is an independent educational project with no affiliation with AWS, Google, or Microsoft.</footer><script src="preview.js"></script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A free cloud architecture game. Build a topology and see how it handles traffic spikes and outages." />
+    <title>CloudSurvival — Build for the outage</title>
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      try {
+        const theme = localStorage.getItem("cloudsurvival.site.appearance");
+        if (theme === "light" || theme === "dark")
+          document.documentElement.dataset.theme = theme;
+      } catch {
+        // Follow the system preference when storage is unavailable.
+      }
+    </script>
+    <script src="preview.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header shell">
+      <a class="brand" href="./"><span class="mark" aria-hidden="true">◇</span> CloudSurvival</a>
+      <nav aria-label="Main navigation">
+        <a href="#play">How to play</a>
+        <a href="#missions">Missions</a>
+        <a href="https://github.com/CloudSurvival/cloudsurvival">GitHub</a>
+      </nav>
+      <div class="theme-control" hidden>
+        <label for="theme">Appearance</label>
+        <select id="theme">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+    </header>
+    <main id="main" class="shell">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">A cloud architecture game</p>
+          <h1 id="hero-title">Build for<br />the outage.</h1>
+          <p class="intro">Design a cloud architecture, send traffic through it, and see what breaks when demand spikes or an availability zone goes down.</p>
+          <a class="button primary" href="/cloudsurvival/">Play now <span aria-hidden="true">↗</span></a>
+          <p class="platforms">AWS <span aria-hidden="true">·</span> Google Cloud <span aria-hidden="true">·</span> Microsoft Azure</p>
+        </div>
+        <section class="preview" aria-labelledby="preview-title">
+          <div class="preview-header">
+            <h2 id="preview-title">Outage preview</h2>
+            <span class="diagram-tag">Two-zone topology</span>
+          </div>
+          <div class="diagram">
+            <div class="node gateway">Public load balancer</div>
+            <div class="connector" aria-hidden="true"></div>
+            <div class="zones">
+              <div class="node"><strong>Compute · Zone A</strong><small>Healthy</small></div>
+              <div class="node fail"><strong>Compute · Zone B</strong><small id="zone-b">Healthy</small></div>
+            </div>
+            <div class="connector" aria-hidden="true"></div>
+            <div class="node database">Private database</div>
+          </div>
+          <div class="preview-footer">
+            <p role="status" id="result">Both compute zones are healthy.</p>
+            <button class="button secondary" id="outage" type="button">Simulate Zone B outage</button>
+          </div>
+        </section>
+      </section>
+      <section class="content-section" id="play" aria-labelledby="play-title">
+        <h2 id="play-title">How to play</h2>
+        <div class="cards">
+          <article><h3>Build an architecture</h3><p>Pick a cloud provider. Connect a load balancer, compute, and a data store, then set capacity and placement.</p></article>
+          <article><h3>Run the simulation</h3><p>Watch throughput, failures, latency, and virtual costs as traffic changes.</p></article>
+          <article><h3>Survive an incident</h3><p>See how the system handles a surge or an outage. Review the score and revise your design.</p></article>
+        </div>
+      </section>
+      <section class="content-section modes" id="missions" aria-labelledby="missions-title">
+        <div>
+          <h2 id="missions-title">Pick your mission</h2>
+          <p>Play a guided challenge or experiment in Sandbox, including building across providers.</p>
+        </div>
+        <ul>
+          <li><strong>Launch Your Startup</strong><span>Handle rising traffic on a small budget.</span></li>
+          <li><strong>Black Friday Survival</strong><span>Keep serving during a sudden traffic spike.</span></li>
+          <li><strong>Survive the Outage</strong><span>Keep traffic flowing when Zone A fails.</span></li>
+        </ul>
+      </section>
+    </main>
+    <footer class="site-footer shell">
+      <p>CloudSurvival is an independent, open-source educational game. Traffic and prices are simulated.</p>
+      <a href="https://github.com/CloudSurvival/cloudsurvival/blob/main/CONTRIBUTING.md">Contribute</a>
+    </footer>
+  </body>
+</html>
